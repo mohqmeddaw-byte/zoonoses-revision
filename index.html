@@ -158,10 +158,13 @@ function audioBox(clip){var on=playingClip===clip;
  return '<div class="audiobox" onclick="playClip(\''+clip+'\')"><div class="ic '+(on?'pulse':'')+'">'+(on?'❚❚':'▶')+'</div><div class="tx"><b>اسمع الشرح الصوتي</b> - شرح مبسط مش قراية<div class="bar"><i id="bar-'+clip+'"></i></div></div></div>';}
 function render(){
  var app=document.getElementById('app');
- document.getElementById('bHome').className=cur.view!=='quiz'?'on':'';
- document.getElementById('bQuiz').className=cur.view==='quiz'?'on':'';
+ document.getElementById('bHome').className=(cur.view==='home'||cur.view==='card')?'on':'';
+ document.getElementById('bCases').className=(cur.view==='cases'||cur.view==='case')?'on':'';
+ document.getElementById('bQuiz').className=(cur.view==='quiz'||cur.view==='deck')?'on':'';
  if(cur.view==='home') return renderHome(app);
  if(cur.view==='card') return renderCard(app);
+ if(cur.view==='cases') return renderCasesHome(app);
+ if(cur.view==='case') return renderCaseView(app);
  if(cur.view==='quiz') return renderQuizHome(app);
  if(cur.view==='deck') return renderDeck(app);
 }
